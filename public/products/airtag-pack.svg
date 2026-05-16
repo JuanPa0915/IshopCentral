@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#081526"/>
+      <stop offset="1" stop-color="#14532D"/>
+    </linearGradient>
+    <linearGradient id="tag" x1="460" y1="250" x2="780" y2="580" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" rx="52" fill="url(#bg)"/>
+  <circle cx="620" cy="430" r="160" fill="url(#tag)"/>
+  <circle cx="620" cy="430" r="102" fill="#0EA5E9" fill-opacity="0.2" stroke="#0EA5E9" stroke-width="10"/>
+  <circle cx="620" cy="430" r="42" fill="#0284C7"/>
+  <path d="M820 350C905 350 966 412 966 498C966 584 905 646 820 646H760V570H820C862 570 894 539 894 498C894 457 862 426 820 426H760V350H820Z" fill="#E2E8F0" fill-opacity="0.9"/>
+  <text x="70" y="825" fill="#E2E8F0" font-size="58" font-family="Inter, Arial, sans-serif" font-weight="700">AirTag y llaveros</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#164E63"/>
+    </linearGradient>
+    <linearGradient id="charger" x1="380" y1="240" x2="800" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" rx="52" fill="url(#bg)"/>
+  <circle cx="980" cy="180" r="170" fill="#22D3EE33"/>
+  <rect x="400" y="220" width="400" height="430" rx="74" fill="url(#charger)"/>
+  <rect x="500" y="128" width="54" height="104" rx="12" fill="#E2E8F0"/>
+  <rect x="646" y="128" width="54" height="104" rx="12" fill="#E2E8F0"/>
+  <rect x="508" y="400" width="184" height="92" rx="28" fill="#94A3B8"/>
+  <text x="70" y="825" fill="#E2E8F0" font-size="58" font-family="Inter, Arial, sans-serif" font-weight="700">Cargador USB-C de 20W</text>
+</svg>

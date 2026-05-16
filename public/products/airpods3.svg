@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1320"/>
+      <stop offset="1" stop-color="#123B5E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="260" y1="220" x2="920" y2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" rx="52" fill="url(#bg)"/>
+  <circle cx="315" cy="285" r="170" fill="#0EA5E933"/>
+  <circle cx="930" cy="610" r="220" fill="#22D3EE22"/>
+  <g stroke="url(#accent)" stroke-width="28" stroke-linecap="round">
+    <path d="M470 280C470 222 514 174 570 170C626 166 676 207 685 262L712 420"/>
+    <path d="M730 300C730 242 774 194 830 190C886 186 936 227 945 282L972 440"/>
+  </g>
+  <rect x="335" y="500" width="530" height="190" rx="95" fill="#E2E8F0"/>
+  <text x="70" y="825" fill="#D9EEFF" font-size="64" font-family="Inter, Arial, sans-serif" font-weight="700">AirPods (3.a generación)</text>
+</svg>

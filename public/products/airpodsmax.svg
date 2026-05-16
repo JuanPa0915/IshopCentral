@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="90" y1="0" x2="1120" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#020617"/>
+      <stop offset="0.55" stop-color="#0E223F"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="280" y1="320" x2="940" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E2E8F0"/>
+      <stop offset="1" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" rx="52" fill="url(#bg)"/>
+  <circle cx="210" cy="200" r="180" fill="#22D3EE22"/>
+  <circle cx="980" cy="700" r="220" fill="#38BDF822"/>
+  <path d="M410 300C432 205 511 138 605 138C699 138 778 205 800 300" stroke="#CFFAFE" stroke-width="34" stroke-linecap="round"/>
+  <rect x="322" y="320" width="212" height="308" rx="94" fill="url(#metal)"/>
+  <rect x="674" y="320" width="212" height="308" rx="94" fill="url(#metal)"/>
+  <rect x="525" y="610" width="150" height="84" rx="42" fill="#0EA5E9"/>
+  <text x="70" y="825" fill="#E2E8F0" font-size="64" font-family="Inter, Arial, sans-serif" font-weight="700">AirPods Max</text>
+</svg>
