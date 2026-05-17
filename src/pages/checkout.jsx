@@ -1,7 +1,12 @@
+import { useState } from 'react';
 import { useCart } from '../Context';
+
+const WOMPI_PUBLIC_KEY_PROD = import.meta.env.VITE_WOMPI_PUBLIC_KEY_PROD;
+const WOMPI_PUBLIC_KEY_TEST = import.meta.env.VITE_WOMPI_PUBLIC_KEY_TEST;
 
 export default function Checkout() {
   const { cart, cartTotal } = useCart();
+  const [email, setEmail] = useState('');
 
   if (cart.length === 0) {
     return (
@@ -14,6 +19,40 @@ export default function Checkout() {
     );
   }
 
+  const handleWompiCheckout = (e) => {
+    e.preventDefault();
+
+    if (!cartTotal || cartTotal <= 0) return;
+
+    const amountInCents = Math.round(cartTotal * 100);
+    const reference = `ishop-${Date.now()}`;
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const wompiPublicKey = isLocal || import.meta.env.DEV ? WOMPI_PUBLIC_KEY_TEST : WOMPI_PUBLIC_KEY_PROD;
+
+    if (!wompiPublicKey) {
+      alert('Falta configurar la llave publica de Wompi en el archivo .env');
+      return;
+    }
+
+    const params = new URLSearchParams({
+      'public-key': wompiPublicKey,
+      currency: 'COP',
+      'amount-in-cents': String(amountInCents),
+      reference
+    });
+
+    if (!isLocal) {
+      const redirectUrl = `${window.location.origin}/#/checkout`;
+      params.set('redirect-url', redirectUrl);
+    }
+
+    if (email) {
+      params.set('customer-data:email', email);
+    }
+
+    window.location.href = `https://checkout.wompi.co/p/?${params.toString()}`;
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="mb-8">
@@ -25,22 +64,29 @@ export default function Checkout() {
         <div className="bg-white p-8 rounded-[1.8rem] border border-slate-100 shadow-premium space-y-6">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Datos de despacho</h2>
 
-          <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); alert("¡Pedido simulado con éxito!"); }}>
+          <form className="space-y-4" onSubmit={handleWompiCheckout}>
             <div className="grid grid-cols-2 gap-4">
               <input type="text" placeholder="Nombre" required className="h-12 border border-slate-200 text-sm rounded-xl px-4 w-full focus:outline-none focus:border-sky-500" />
               <input type="text" placeholder="Apellidos" required className="h-12 border border-slate-200 text-sm rounded-xl px-4 w-full focus:outline-none focus:border-sky-500" />
             </div>
-            <input type="email" placeholder="Correo electrónico" required className="h-12 border border-slate-200 text-sm rounded-xl px-4 w-full focus:outline-none focus:border-sky-500" />
+            <input
+              type="email"
+              placeholder="Correo electrónico"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="h-12 border border-slate-200 text-sm rounded-xl px-4 w-full focus:outline-none focus:border-sky-500"
+            />
             <input type="text" placeholder="Dirección completa" required className="h-12 border border-slate-200 text-sm rounded-xl px-4 w-full focus:outline-none focus:border-sky-500" />
 
             <h3 className="text-lg font-bold pt-4 text-slate-900">Método de pago</h3>
             <div className="border border-sky-500 bg-sky-50 p-4 rounded-xl flex items-center space-x-3 cursor-pointer">
               <input type="radio" defaultChecked className="text-sky-600" />
-              <span className="text-sm font-medium text-slate-900">Tarjeta de crédito o débito (Transbank / Stripe)</span>
+              <span className="text-sm font-medium text-slate-900">Tarjeta de crédito o débito (Wompi)</span>
             </div>
 
             <button type="submit" className="w-full h-12 bg-slate-900 text-white font-semibold rounded-full text-sm hover:bg-slate-800 transition-colors mt-6">
-              Confirmar y pagar (${cartTotal})
+              Confirmar y pagar con Wompi (${cartTotal})
             </button>
           </form>
         </div>

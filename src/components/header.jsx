@@ -1,8 +1,39 @@
 import { useCart } from '../Context';
 
-export default function Header({ setPage }) {
+export default function Header({ setPage, products, setSelectedProduct }) {
   const { setIsCartOpen, cartCount } = useCart();
   const navItems = ['AirPods', 'AirPods Max', 'Cargadores'];
+
+  const openProductDetailById = (productId) => {
+    const product = products.find((item) => item.id === productId);
+    if (!product) {
+      setPage('home');
+      return;
+    }
+
+    setSelectedProduct(product);
+    setPage('detail');
+    window.scrollTo(0, 0);
+  };
+
+  const handleTopNavClick = (item) => {
+    if (item === 'AirPods') {
+      openProductDetailById(1);
+      return;
+    }
+
+    if (item === 'AirPods Max') {
+      openProductDetailById(2);
+      return;
+    }
+
+    if (item === 'Cargadores') {
+      openProductDetailById(3);
+      return;
+    }
+
+    setPage('home');
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-sky-100 bg-white/80 backdrop-blur-xl">
@@ -23,7 +54,7 @@ export default function Header({ setPage }) {
           {navItems.map((item) => (
             <button
               key={item}
-              onClick={() => setPage('home')}
+              onClick={() => handleTopNavClick(item)}
               className="px-4 py-2 rounded-full text-sm font-semibold text-slate-600 hover:bg-white hover:text-sky-600 transition-all"
             >
               {item}
@@ -32,6 +63,13 @@ export default function Header({ setPage }) {
         </nav>
 
         <div className="flex items-center gap-3">
+          <button
+            onClick={() => setPage('home')}
+            className="h-11 px-4 rounded-full border border-slate-200 bg-white/90 text-sm font-semibold text-slate-700 hover:text-sky-600 hover:border-sky-300 transition-colors"
+          >
+            Home
+          </button>
+
           <div className="relative hidden sm:block">
             <svg className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 3.473 9.765l3.63 3.631a.75.75 0 1 0 1.06-1.06l-3.63-3.631A5.5 5.5 0 0 0 9 3.5ZM5 9a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z" clipRule="evenodd" />

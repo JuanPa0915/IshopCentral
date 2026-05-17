@@ -3,6 +3,11 @@ import airpodsMaxAzul from './assets/airpods-max-azul.jpg';
 import airpodsMaxGris from './assets/airpods-max-gris-espacial-300x300.jpg.webp';
 import airpodsMaxRosa from './assets/airpods-max-rojo.jpg';
 import airpodsMaxPlata from './assets/Apple-Airpods-Max-Headphones-Silver.avif';
+import airpods3Gen from './assets/audifonos-blancos-apple-airpods-3a-generacion-194252818381.webp';
+import cargadorUsbC from './assets/4837581b-d706-42bc-ad8c-81ddf07a75e2.webp';
+import iphoneCaseSilicona from './assets/1-1.jpg';
+import protectorVidrio from './assets/VIDRIO-TEMPLADO.webp';
+import airtagCuero from './assets/images (6).jpg';
 import { CartProvider } from './Context';
 import Header from './components/header';
 import Home from './pages/home';
@@ -17,7 +22,7 @@ const MOCK_PRODUCTS = [
     name: "AirPods (3.ª generación)",
     price: 179,
     description: "Audio espacial personalizado que sigue los movimientos de tu cabeza. Mayor autonomía de batería y resistencia al agua.",
-    image: "/products/airpods3.svg",
+    image: airpods3Gen,
     category: "Audio",
     specs: ["Hasta 6 horas de reproducción", "Resistencia al sudor IPX4", "Estuche de carga Lightning o MagSafe"]
   },
@@ -26,7 +31,7 @@ const MOCK_PRODUCTS = [
     name: "AirPods Max",
     price: 549,
     description: "Un balance perfecto entre un sonido de alta fidelidad impecable y la magia de los AirPods.",
-    image: "/products/airpodsmax.svg",
+    image: airpodsMaxGris,
     category: "Premium",
     variants: ["Gris Espacial", "Plata", "Azul Cielo", "Rosa"],
     images: {
@@ -42,7 +47,7 @@ const MOCK_PRODUCTS = [
     name: "Cargador Rápido de Pared USB‑C de 20 W",
     price: 19,
     description: "Ofrece una carga eficiente y rápida en casa, en la oficina o en cualquier lugar.",
-    image: "/products/usbcharger.svg",
+    image: cargadorUsbC,
     category: "Accesorio",
     specs: ["Puerto de salida USB-C", "Carga óptima para iPhone y AirPods", "Diseño compacto y portable"]
   },
@@ -51,7 +56,7 @@ const MOCK_PRODUCTS = [
     name: "Fundas para iPhone con MagSafe",
     price: 49,
     description: "Fundas premium compatibles con MagSafe, disponibles en acabado transparente, cuero y silicona líquida.",
-    image: "/products/iphone-cases.svg",
+    image: iphoneCaseSilicona,
     category: "Cases",
     variants: ["Transparente", "Cuero", "Silicona líquida"],
     specs: ["Compatibles con MagSafe", "Absorción de impactos en bordes", "Ajuste preciso para últimos modelos"]
@@ -61,9 +66,9 @@ const MOCK_PRODUCTS = [
     name: "Protector de Pantalla iPhone",
     price: 29,
     description: "Protección avanzada en vidrio templado o cerámica para los modelos más recientes de iPhone.",
-    image: "/products/screen-protector.svg",
+    image: protectorVidrio,
     category: "Protección",
-    variants: ["Vidrio templado", "Cerámica"],
+    variants: ["Vidrio templado"],
     specs: ["Cobertura de borde a borde", "Resistencia anti-rayas 9H", "Tratamiento oleofóbico"]
   },
   {
@@ -71,7 +76,7 @@ const MOCK_PRODUCTS = [
     name: "AirTag + Llavero",
     price: 39,
     description: "Dispositivo de rastreo Apple con llavero de cuero o silicona para llaves, mochilas o maletas.",
-    image: "/products/airtag-pack.svg",
+    image: airtagCuero,
     category: "Localización",
     variants: ["Cuero", "Silicona"],
     specs: ["Búsqueda precisa con app Buscar", "Resistente al agua IP67", "Batería reemplazable hasta 1 año"]
@@ -87,7 +92,7 @@ export default function App() {
       <div className="min-h-screen flex flex-col justify-between relative">
         <div className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(circle_at_top,_rgba(14,165,233,0.2),_transparent_65%)] pointer-events-none" />
         <div className="relative z-10">
-          <Header setPage={setPage} />
+          <Header setPage={setPage} products={MOCK_PRODUCTS} setSelectedProduct={setSelectedProduct} />
 
           <main className="pt-4 md:pt-8">
             {page === 'home' && (
